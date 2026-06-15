@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantbench"
+version = "0.1.0"
+description = "INT8 quantization and accuracy-vs-latency benchmark harness for ONNX Runtime and OpenVINO"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Manas Vudugula" }]
+dependencies = [
+    "numpy>=1.24",
+    "matplotlib>=3.6",
+]
+
+[project.optional-dependencies]
+# The full pipeline. onnxruntime-openvino provides BOTH the OpenVINO EP and the
+# bundled OpenVINO runtime; do not also install plain onnxruntime alongside it.
+runtime = [
+    "torch>=2.1",
+    "torchvision>=0.16",
+    "onnx>=1.15",
+    "onnxruntime-openvino>=1.17",
+    "openvino>=2024.0",
+]
+dev = [
+    "pytest>=7.4",
+    "coverage>=7.3",
+]
+
+[project.scripts]
+quantbench = "quantbench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["quantbench*"]
+
+[tool.coverage.run]
+branch = true
+source = ["quantbench"]
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

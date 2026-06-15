@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.venv/
+venv/
+
+# Generated artifacts (models, plots, reports are produced by the harness)
+artifacts/
+*.onnx
+*.npz
+*.png
+!docs/*.png
+*.csv
+summary.json
+results.md
+onnxruntime_profile*.json
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
